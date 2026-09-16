@@ -32,4 +32,13 @@ void main() {
       expect(CarbonIcons.byName['add'], equals(CarbonIcons.add));
     });
   });
+
+  group('CarbonIcons font', () {
+    test('every icon resolves to the bundled Carbon font', () {
+      CarbonIcons.byName.forEach((name, icon) {
+        expect(icon.fontFamily, 'CarbonFonts', reason: name);
+        expect(icon.fontPackage, 'supa_carbon_icons', reason: name);
+      });
+    });
+  });
 }
