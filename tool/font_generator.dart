@@ -58,10 +58,11 @@ const _template = """
 
 import 'package:flutter/widgets.dart';
 
-part 'package:supa_carbon_icons/src/widgets/icon_data.dart';
-
 class CarbonIcons {
   CarbonIcons._();
+
+  static const _fontFamily = 'CarbonFonts';
+  static const _fontPackage = 'supa_carbon_icons';
 
 
 """;
@@ -129,7 +130,8 @@ String _getIconName(String fontName) {
 String _getFontData(int codePoint, String fontName) {
   final iconName = _getIconName(fontName);
   final radix16 = codePoint.toRadixString(16).toUpperCase();
+  // IconData is a final class (Flutter 3.47+), so construct it directly.
   final iconDataItem =
-      'static const IconData $iconName = _CarbonIconData(0x$radix16);\n';
+      'static const $iconName = IconData(0x$radix16, fontFamily: _fontFamily, fontPackage: _fontPackage);\n';
   return iconDataItem;
 }

@@ -1,3 +1,9 @@
+## [0.2.1]
+
+### Fixed
+
+- Compatibility with Flutter 3.47+, where `IconData` is a `final class`: icons are now plain `IconData` constants instead of a private subclass
+
 ## [0.2.0]
 
 ### Added
